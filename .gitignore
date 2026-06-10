@@ -1,0 +1,57 @@
+# ───────────────────────── Terraform ─────────────────────────
+# State chứa secret dạng plaintext → KHÔNG BAO GIỜ commit
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+crash.log
+crash.*.log
+
+# Thư mục provider/module đã tải về (tái tạo bằng `terraform init`)
+.terraform/
+# LƯU Ý: .terraform.lock.hcl KHÔNG bị ignore — production NÊN commit lock file
+# để pin version provider (xem docs/production-patterns.md).
+
+# Biến nhạy cảm — chỉ commit *.tfvars khi chắc chắn không có secret
+*.tfvars
+*.tfvars.json
+!example.tfvars
+!*.auto.tfvars.example
+
+# Plan output (có thể lộ giá trị nhạy cảm)
+*.tfplan
+*.plan
+
+# Override files (dùng cho dev cục bộ)
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# ───────────────────────── Ansible ───────────────────────────
+*.retry
+# File chứa mật khẩu vault — tuyệt đối không commit
+.vault_pass
+.vault-password
+vault_pass.txt
+*.vault-pass
+
+# ───────────────────────── Vagrant ───────────────────────────
+.vagrant/
+
+# ───────────────────────── Secrets / keys ────────────────────
+*.pem
+*.key
+id_rsa*
+*.retry
+.env
+.env.*
+!.env.example
+credentials*.json
+!credentials.example.json
+
+# ───────────────────────── OS / editor ───────────────────────
+.DS_Store
+*.swp
+*~
+.idea/
+.vscode/

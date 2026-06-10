@@ -1,0 +1,6 @@
+# Copy thành terraform.tfvars rồi chỉnh. (terraform.tfvars KHÔNG commit — xem .gitignore)
+# Terraform tự nạp terraform.tfvars và *.auto.tfvars.
+
+project_name = "learn-tf"
+environment  = "dev"
+server_count = 3
